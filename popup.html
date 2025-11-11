@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PrairieLearn Due Dates</title>
+  <style>
+    body {
+      width: 500px;
+      max-height: 600px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      color: #333;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+    
+    .error {
+      padding: 12px;
+      background: #fee;
+      border: 1px solid #fcc;
+      border-radius: 4px;
+      color: #c33;
+      margin-bottom: 12px;
+    }
+    
+    .no-assignments {
+      text-align: center;
+      padding: 32px;
+      color: #666;
+    }
+    
+    .assignment {
+      padding: 12px;
+      margin-bottom: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fff;
+    }
+    
+    .assignment:hover {
+      background: #f8f8f8;
+    }
+    
+    .assignment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 6px;
+    }
+    
+    .assignment-name {
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      flex: 1;
+    }
+    
+    .assignment-name:hover {
+      text-decoration: underline;
+    }
+    
+    .assignment-label {
+      background: #f3f4f6;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      margin-right: 8px;
+      color: #666;
+    }
+    
+    .assignment-info {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+    
+    .due-date {
+      color: #dc2626;
+      font-weight: 500;
+    }
+    
+    .due-soon {
+      color: #ea580c;
+    }
+    
+    .status-complete {
+      color: #16a34a;
+      font-weight: 500;
+    }
+    
+    .status-incomplete {
+      color: #dc2626;
+      font-weight: 500;
+    }
+    
+    .course-name {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    .settings-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    
+    .settings-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Upcoming Assignments (Next 5 Days)</h2>
+  <div id="content">
+    <div class="loading">Loading assignments...</div>
+  </div>
+  <a href="#" id="settings" class="settings-link">⚙️ Configure Courses</a>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PrairieLearn Extension Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      margin-top: 0;
+      color: #333;
+    }
+    
+    .description {
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    
+    .help {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    
+    .save-btn {
+      background: #2563eb;
+      color: white;
+    }
+    
+    .save-btn:hover {
+      background: #1d4ed8;
+    }
+    
+    .reset-btn {
+      background: #e5e7eb;
+      color: #333;
+    }
+    
+    .reset-btn:hover {
+      background: #d1d5db;
+    }
+    
+    .status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    
+    .status.error {
+      background: #fee;
+      color: #c33;
+      border: 1px solid #fcc;
+    }
+    
+    .example {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #495057;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ PrairieLearn Extension Settings</h1>
+    
+    <div class="description">
+      Configure which PrairieLearn courses to monitor for upcoming assignments.
+    </div>
+    
+    <label for="courses">Course URLs (one per line):</label>
+    <textarea id="courses" placeholder="https://us.prairielearn.com/pl/course_instance/193993/assessments
+https://us.prairielearn.com/pl/course_instance/187789/assessments"></textarea>
+    
+    <div class="help">
+      <strong>How to find your course URLs:</strong>
+      <ol style="margin: 8px 0; padding-left: 20px;">
+        <li>Go to PrairieLearn and navigate to a course</li>
+        <li>Click on the "Assessments" tab</li>
+        <li>Copy the URL from your browser's address bar</li>
+        <li>Paste it above (one URL per line)</li>
+      </ol>
+    </div>
+    
+    <div class="example">
+      Example: https://us.prairielearn.com/pl/course_instance/193993/assessments
+    </div>
+    
+    <div class="buttons">
+      <button class="save-btn" id="save">Save Settings</button>
+      <button class="reset-btn" id="reset">Reset to Default</button>
+    </div>
+    
+    <div id="status" class="status"></div>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>
